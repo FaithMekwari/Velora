@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cycle Calendar</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+
+    <div class="calendar-container">
+        <h1>Menstrual Cycle Calendar</h1>
+
+        <!-- Calendar Navigation -->
+        <div class="calendar-controls">
+            <button id="prevMonth">&lt; Previous</button>
+            <h2 id="monthYear"></h2>
+            <button id="nextMonth">Next &gt;</button>
+        </div>
+
+        <!-- Calendar Grid -->
+        <div id="calendar" class="calendar-grid"></div>
+    </div>
+    <!-- Add this right after the calendar-grid div -->
+<div class="cycle-summary">
+    <h3>Cycle Summary</h3>
+    <div class="summary-grid">
+        <div class="summary-item">
+            <span class="label">Current Phase:</span>
+            <span class="value" id="currentPhase">Loading...</span>
+        </div>
+        <div class="summary-item">
+            <span class="label">Cycle Day:</span>
+            <span class="value" id="cycleDay">-</span>
+        </div>
+        <div class="summary-item">
+            <span class="label">Next Period:</span>
+            <span class="value" id="nextPeriod">-</span>
+        </div>
+        <div class="summary-item">
+            <span class="label">Avg Cycle Length:</span>
+            <span class="value" id="avgCycle">-</span>
+        </div>
+    </div>
+    <div class="cycle-notes" id="phaseNotes"></div>
+</div>
+
+    <!-- Pass dynamic data to JavaScript -->
+    <script>
+        const menstruationDays = {{ menstruation_days | default([]) | tojson }};
+        const ovulationDays = {{ ovulation_days | default([]) | tojson }};
+        const safeDays = {{ safe_days | default([]) | tojson }};
+    </script>
+
+    <script src="{{ url_for('static', filename='js/calendar.js') }}"></script>
+
+</body>
+</html>
+
+

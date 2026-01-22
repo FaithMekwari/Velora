@@ -1,50 +1,322 @@
-/* main.css */
+/* Global body styles sign up */
 body {
     font-family: 'Arial', sans-serif;
-    background-color: #fce4ec; /* Pastel pink background */
+    background-color: #f8d7da; /* Pastel pink background */
     margin: 0;
     padding: 0;
 }
-.container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100vh;
-    text-align: center;
-    color: #4a4a4a;
+
+/* Form container styles */
+.form-container {
+    background-color: #fff; /* White background for the form */
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+    padding: 40px;
+    background-color: #ffffff;
 }
-h1 {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-    color: #880e4f; /* Deep purple for accent */
+
+/* Form header */
+h2 {
+    font-size: 2rem;
+    color: #007bff; /* A blue color for the header */
 }
-p {
-    font-size: 1.2rem;
-    margin-bottom: 2rem;
+
+/* Input fields */
+.form-control {
+    border-radius: 5px;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    transition: border-color 0.3s ease;
 }
-.btn {
-    text-decoration: none;
+
+/* Focus effect on inputs */
+.form-control:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+/* Submit button */
+.btn-primary {
+    width: 100%;
+    background-color: #007bff;
+    border: none;
     color: white;
-    background-color: #ad1457; /* Muted pink for buttons */
-    padding: 10px 20px;
-    border-radius: 25px;
-    font-size: 1rem;
-    margin: 0 10px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 12px;
+    font-size: 1.1rem;
+    border-radius: 5px;
     transition: background-color 0.3s ease;
 }
-.btn:hover {
-    background-color: #880e4f; /* Darker pink on hover */
+
+.btn-primary:hover {
+    background-color: #0056b3;
 }
-.floral-bg {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    background-image: url('../assets/4527057.jpg'); /* Replace with your floral image */
-    background-size: cover;
-    opacity: 0.1;
+
+/* Sign-in link */
+a {
+    color: #007bff;
+    text-decoration: none;
 }
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Center text */
+.text-center {
+    text-align: center;
+}
+
+/* For responsive adjustments */
+@media (max-width: 500px) {
+    .form-container {
+        padding: 30px;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+}
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Calendar Container */
+.calendar-container {
+  text-align: center;
+  padding: 20px;
+}
+
+.calendar-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  margin: 20px 0;
+}
+.cycle-summary {
+  margin: 2rem auto;
+  padding: 1.5rem;
+  max-width: 800px;
+  background: #f8f8f8;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.summary-item {
+  background: white;
+  padding: 1rem;
+  border-radius: 8px;
+  border-left: 4px solid #8a2be2;
+}
+
+.label {
+  display: block;
+  color: #666;
+  font-size: 0.9em;
+  margin-bottom: 0.3rem;
+}
+
+.value {
+  font-weight: 600;
+  color: #333;
+  font-size: 1.2em;
+}
+
+.cycle-notes {
+  padding: 1rem;
+  background: white;
+  border-radius: 8px;
+  border-left: 4px solid #ff69b4;
+}
+
+.phase-note {
+  margin: 0.5rem 0;
+  font-size: 0.95em;
+  color: #444;
+}
+
+ /* Add this to your CSS file */
+#calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  width: 100%;
+  max-width: 350px;
+  margin: auto;
+}
+
+.day, .header, .empty {
+  width: 40px;
+  height:40px;
+  display: flex;
+  padding: 8px;
+  border: 1px solid #ddd;
+  background: white;
+  text-align: center;
+}
+
+.header {
+  background: #f0f0f0;
+  font-weight: bold;
+}
+
+.empty {
+  background: #f8f8f8;
+}
+
+
+/* Add these styles to your CSS file */
+.day {
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border: 1px solid #ddd;
+  background: white;
+}
+
+
+.day.menstruation {
+  background-color: #ffdce0 !important;
+  border-color: #ff6b6b !important;
+}
+
+.day.ovulation {
+  background-color: #fff3d1 !important;
+  border-color: #ffd700 !important;
+}
+
+.day.fertile {
+  background-color: #f0fff0 !important;
+  border-color: #98fb98 !important;
+}
+
+.day.safe-day {
+  background-color: #e6f3ff !important;
+  border-color: #87cefa !important;
+}
+
+/* Debugging styles */
+.day::after {
+  content: "";
+  display: block;
+  font-size: 0.8em;
+  color: #666;
+}
+
+/*welcome page*/
+/* Main Styles for Velora Landing Page */
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f4f9;
+    color: #4a4a4a;
+  }
+
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background-color: #fffafc;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  .navbar h1 {
+    font-size: 2.0rem;
+    color: #a682b8;
+  }
+
+  .btn-signup {
+    text-decoration: none;
+    background-color: #caa7e8;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+  }
+
+  .hero {
+    text-align: center;
+    padding: 80px 20px;
+    
+  }
+
+  .hero h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #a682b8;
+  }
+
+  .btn-primary {
+    background-color: #d6c0e8;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .features {
+    text-align: center;
+    padding: 60px 20px;
+  }
+
+  .feature-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .card {
+    background-color: white;
+    padding: 20px;
+    width: 250px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  .card h3 {
+    color: #a682b8;
+  }
+
+  .why-velora {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: #f3e8f7;
+  }
+
+  .community {
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #fff;
+    color: #a682b8;
+    font-size: 0.9rem;
+  }

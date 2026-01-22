@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Polls</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff0f5;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h2, h3 {
+            color: #5e5e5e;
+        }
+        .poll {
+            background-color: #fff;
+            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease-in-out;
+        }
+        .poll:hover {
+            transform: translateY(-5px);
+        }
+        .poll-options button {
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            margin: 5px 0;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .poll-options button:hover {
+            background-color: #45a049;
+        }
+        .comment-section {
+            margin-top: 20px;
+        }
+        .fake-comment {
+            background-color: #e0f7fa;
+            padding: 12px;
+            border-left: 5px solid #00796b;
+            margin-bottom: 8px;
+        }
+        .like-btn {
+            color: #00796b;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+        }
+        .progress {
+            height: 100%;
+            border-radius: 5px;
+        }
+        .fake-comment-user {
+            font-weight: bold;
+        }
+        #createPoll {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            
+        }
+        #addOption {
+            background-color: #008CBA;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        #addOption:hover {
+            background-color: #007bb5;
+        }
+        #submitPoll {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        #submitPoll:hover {
+            background-color: #45a049;
+        }
+        #pollDescription{
+            height: 100px;
+        }
+        #pollOptions .option{
+            margin-bottom: 10px;
+        }
+        #pollTitle, #pollDescription, .option {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px; /* Add space below each input field */
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Community Polls</h2>
+
+        <!-- Create Poll -->
+        <div id="createPoll">
+            <h3>Create a Poll</h3>
+            <input type="text" id="pollTitle" placeholder="Poll Title">
+            <textarea id="pollDescription" placeholder="Description (optional)"></textarea>
+            <div id="pollOptions">
+                <input type="text" class="option" placeholder="Option 1">
+                <input type="text" class="option" placeholder="Option 2">
+            </div>
+            <button id="addOption">+ Add Option</button>
+            <button id="submitPoll">Create Poll</button>
+        </div>
+
+        <!-- Display Polls -->
+        <div id="pollList"></div>
+    </div>
+
+    <script>
+        let polls = [];
+
+        // Add an option input field
+        document.getElementById("addOption").addEventListener("click", () => {
+            const newOption = document.createElement("input");
+            newOption.type = "text";
+            newOption.classList.add("option");
+            newOption.placeholder = `Option ${document.querySelectorAll(".option").length + 1}`;
+            document.getElementById("pollOptions").appendChild(newOption);
+        });
+
+        // Submit new poll
+        document.getElementById("submitPoll").addEventListener("click", () => {
+            const title = document.getElementById("pollTitle").value;
+            const description = document.getElementById("pollDescription").value;
+            const options = Array.from(document.querySelectorAll(".option")).map(opt => opt.value).filter(opt => opt.trim());
+
+            if (!title || options.length < 2) {
+                alert("Please enter a title and at least two options.");
+                return;
+            }
+
+            // Simulate a new poll submission
+            const newPoll = {
+                id: polls.length + 1,
+                title: title,
+                description: description,
+                options: options.map((opt, index) => ({ text: opt, votes: 0 })),
+                comments: [
+                    { user: "Mercy", content: "Painkillers duhh!", likes: 3 },
+                    { user: "Hellen", content: "I agree, but sometimes you just have to test your limit!", likes: 2 }
+                ]
+            };
+
+            // Add the new poll to the list
+            polls.push(newPoll);
+            renderPolls();
+        });
+
+        // Render polls dynamically
+        function renderPolls() {
+            const pollList = document.getElementById("pollList");
+            pollList.innerHTML = ""; // Clear existing polls
+
+            polls.forEach(poll => {
+                const pollDiv = document.createElement("div");
+                pollDiv.classList.add("poll");
+                pollDiv.innerHTML = `
+                    <h4>${poll.title}</h4>
+                    <p>${poll.description}</p>
+                    <div class="poll-options">
+                        ${poll.options.map(opt => `
+                            <button>${opt.text} (${opt.votes} votes)</button>
+                        `).join("")}
+                    </div>
+                    <div class="comment-section">
+                        <h5>Comments:</h5>
+                        ${poll.comments.map(comment => `
+                            <div class="fake-comment">
+                                <p class="fake-comment-user">${comment.user}</p>
+                                <p>${comment.content}</p>
+                                <span class="like-btn">Like (${comment.likes})</span>
+                            </div>
+                        `).join("")}
+                    </div>
+                    <input type="text" id="comment-${poll.id}" placeholder="Add a comment">
+                    <button onclick="comment(${poll.id})">Comment</button>
+                    <div id="comments-${poll.id}"></div>
+                `;
+                pollList.appendChild(pollDiv);
+            });
+        }
+
+        // Add a comment to a poll
+        function comment(pollId) {
+            const content = document.getElementById(`comment-${pollId}`).value;
+            if (content) {
+                const poll = polls.find(p => p.id === pollId);
+                const newComment = { user: "Faith", content: content, likes: 0 };
+                poll.comments.push(newComment);
+                renderPolls();
+                document.getElementById(`comment-${pollId}`).value = ""; // Clear input
+            }
+        }
+
+        // Initialize by rendering the fake polls
+        renderPolls();
+    </script>
+</body>
+</html>

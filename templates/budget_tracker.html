@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menstrual Health Budget Tracker</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff0f5;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .form-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            flex: 1;
+            min-width: 300px;
+        }
+
+        h2 {
+            color: #880e4f;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 15px;
+            color: #880e4f;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ff80ab;
+            border-radius: 4px;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+
+        button {
+            background-color: #880e4f;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #ad1457;
+        }
+
+        .message {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        #recent-purchases {
+            margin-top: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .purchase-list {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 1rem;
+            border: 1px solid #dee2e6;
+            border-radius: 0.375rem;
+        }
+        
+        .purchase-list::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .purchase-list::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        .purchase-list::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        
+        .purchase-list::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Set Budget Section -->
+        <div class="form-section">
+            <h2>Set Monthly Budget</h2>
+            <form id="setBudgetForm">
+                <div class="form-group">
+                    <label for="user_id">User ID</label>
+                    <input type="number" id="user_id" required>
+                
+                    <label for="monthlyBudget">Monthly Budget (KSH)</label>
+                    <input type="number" id="monthlyBudget" step="0.50" required>
+                
+                    <label for="currency">Currency</label>
+                    <input type="text" id="currency" value="KSH" required>
+                
+                    <label for="budgetMonth">Select Month</label>
+                    <input type="month" id="budgetMonth" required>
+                
+                </div>
+                <button type="submit">Save Budget</button>
+            </form>
+            <div id="budgetMessage" class="message"></div>
+        </div>
+
+        <!-- Add Purchase Section -->
+        <div class="form-section">
+            <h2>Add Purchase</h2>
+            <form id="purchaseForm">
+                <div class="form-group">
+                    <label for="productName">Product Name</label>
+                    <input type="text" id="productName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="menstrual_products">Menstrual Products</option>
+                        <option value="supplements">Supplements</option>
+                        <option value="pain_relief">Pain Relief</option>
+                        <option value="wellness">Wellness</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="cost">Cost (KSH)</label>
+                    <input type="number" id="cost" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">Quantity (optional)</label>
+                    <input type="number" id="quantity" value="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="purchaseDate">Purchase Date</label>
+                    <input type="date" id="purchaseDate">
+                </div>
+
+                <button type="submit">Add Purchase</button>
+            </form>
+            <div id="purchaseMessage" class="message"></div>
+
+        
+    </div>
+
+    <div id="recent-purchases">
+        <h2>Recent Purchases</h2>
+        <ul id="purchasesList"></ul>
+    </div>
+
+    <script>
+        document.getElementById("setBudgetForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+        
+            // Collecting the data from the form
+            const userId = document.getElementById("user_id").value;
+            const amount = document.getElementById("monthlyBudget").value;
+            const currency = document.getElementById("currency").value;
+            const month = document.getElementById("budgetMonth").value;
+        
+            // Make sure data is valid
+            if (!userId || !amount || !month) {
+                alert("Please fill all the fields.");
+                return;
+            }
+        
+            // Prepare data for POST request
+            const data = {
+                user_id: userId,
+                amount: amount,
+                currency: currency,
+                month: month
+            };
+        
+            // Send POST request
+            fetch("/api/budget/set", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert("Budget updated successfully!");
+                console.log(data);
+            })
+            .catch(error => {
+                alert("Error updating budget.");
+                console.error(error);
+
+                const dashboardLink = document.getElementById("goToDashboard");
+                dashboardLink.href = `/dashboard/${userId}`;
+                dashboardLink.style.display = "inline-block";  // Make the link visible
+            })
+            .catch(error => {
+                alert("Error updating budget.");
+                console.error(error);    
+            });
+        });
+        
+    
+        // Handle Purchase Form Submission
+        document.getElementById('purchaseForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const messageDiv = document.getElementById('purchaseMessage');
+            
+            const purchaseData = {
+                product_name: document.getElementById('productName').value,
+                category: document.getElementById('category').value,
+                cost: parseFloat(document.getElementById('cost').value),
+                quantity: parseInt(document.getElementById('quantity').value) || 1,
+                purchase_date: document.getElementById('purchaseDate').value || new Date().toISOString().split('T')[0]
+            };
+    
+            try {
+                const response = await fetch('/api/purchase/add', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(purchaseData)
+                });
+    
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showMessage(messageDiv, 'Purchase added successfully!', 'success');
+                    addPurchaseToList(data.purchase);
+                    document.getElementById('purchaseForm').reset();
+                } else {
+                    showMessage(messageDiv, data.error || 'Error adding purchase', 'error');
+                }
+            } catch (error) {
+                showMessage(messageDiv, 'Network error: ' + error.message, 'error');
+            }
+        });
+    
+        // Load initial purchases
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const response = await fetch('/api/purchases');
+                const data = await response.json();
+                
+                if (!response.ok) throw new Error(data.error || 'Failed to load purchases');
+                
+                data.purchases.forEach(purchase => {
+                    addPurchaseToList(purchase);
+                });
+                
+            } catch (error) {
+                console.error('Error loading purchases:', error);
+                showMessage(document.getElementById('purchaseMessage'), error.message, 'error');
+            }
+        });
+    
+        // Helper functions
+        function showMessage(element, text, type) {
+            element.textContent = text;
+            element.className = `message ${type}`;
+            element.style.display = 'block';
+            setTimeout(() => element.style.display = 'none', 3000);
+        }
+    
+        function formatCategory(category) {
+            return category.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+        }
+    
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString(undefined, options);
+        }
+    
+        function addPurchaseToList(purchase) {
+            const listItem = document.createElement('li');
+            listItem.className = 'list-group-item d-flex justify-content-between align-items-center';
+            listItem.innerHTML = `
+                <div class="d-flex justify-content-between w-100">
+                    <div>
+                        <strong>${purchase.product_name}</strong>
+                        <span class="badge bg-primary ms-2">x${purchase.quantity}</span>
+                        <span class="badge bg-secondary ms-2">${formatCategory(purchase.category)}</span>
+                    </div>
+                    <div>
+                        <span class="text-success fw-bold">$${purchase.cost.toFixed(2)}</span>
+                        <small class="text-muted ms-3">${formatDate(purchase.date)}</small>
+                    </div>
+                </div>
+            `;
+            
+            const list = document.getElementById('purchasesList');
+            while (list.children.length >= 10) {
+                list.removeChild(list.lastElementChild);
+            }
+            list.prepend(listItem);
+        }
+    </script>
+</body>
+</html>
